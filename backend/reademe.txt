@@ -1,0 +1,43 @@
+- : Tìm file MSC
+Mở CMD:
+dir C:\Windows\SysWOW64\SQLServerManager*.msc
+
+
+- Nhấn:
+Win + R
+gõ:
+SQLServerManager**.msc ( ** -- 16 hoặc 17)
+
+- Sau khi mở được:
+SQL Server Configuration Manager
+└─ SQL Server Network Configuration
+   └─ Protocols for MSSQLSERVER
+
+- Enable TCP/IP
+Trong:
+SQL Server Configuration Manager
+→ SQL Server Network Configuration
+→ Protocols for MSSQLSERVER
+
+Chuột phải:
+TCP/IP
+→ Enable
+
+- Restart SQL Server
+Trong:
+SQL Server Services
+Chuột phải:
+SQL Server (MSSQLSERVER)
+→ Restart
+
+- SQL Authentication đã bật chưa
+SELECT SERVERPROPERTY('IsIntegratedSecurityOnly');
+Kết quả:
+1 = chỉ cho Windows Authentication ❌
+0 = cho phép SQL Authentication ✅
+
+`
+ALTER LOGIN sa ENABLE;
+GO
+ALTER LOGIN sa WITH PASSWORD = 'Admin@123456';
+GO `
