@@ -1,0 +1,267 @@
+/* ==========================================================================
+MIXINS
+========================================================================== */
+
+/* ==========================================================================
+FLEX
+========================================================================== */
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin flex-around {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+@mixin flex-start {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+@mixin flex-end {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+@mixin flex-column($gap: 0) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+
+@mixin flex-row($gap: 0) {
+    display: flex;
+    flex-direction: row;
+    gap: $gap;
+}
+
+/* ==========================================================================
+GRID
+========================================================================== */
+
+@mixin grid-center {
+    display: grid;
+    place-items: center;
+}
+
+@mixin grid-columns($columns, $gap: 1rem) {
+    display: grid;
+    grid-template-columns: $columns;
+    gap: $gap;
+}
+
+/* ==========================================================================
+POSITION
+========================================================================== */
+
+@mixin absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@mixin fixed-fullscreen {
+    position: fixed;
+    inset: 0;
+}
+
+@mixin overlay($z-index: 1000) {
+    position: fixed;
+    inset: 0;
+    z-index: $z-index;
+}
+
+/* ==========================================================================
+SIZE
+========================================================================== */
+
+@mixin square($size) {
+    width: $size;
+    height: $size;
+}
+
+@mixin size($width, $height: $width) {
+    width: $width;
+    height: $height;
+}
+
+/* ==========================================================================
+TYPOGRAPHY
+========================================================================== */
+
+@mixin font($size,
+    $weight: 400,
+    $line-height: normal) {
+    font-size: $size;
+    font-weight: $weight;
+    line-height: $line-height;
+}
+
+@mixin text-ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+@mixin text-ellipsis-multi($lines: 2) {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+}
+
+/* ==========================================================================
+EFFECTS
+========================================================================== */
+
+@mixin transition($property: all,
+    $duration: 0.2s,
+    $timing: ease) {
+    transition: $property $duration $timing;
+}
+
+@mixin hover {
+    &:hover {
+        @content;
+    }
+}
+
+/* ==========================================================================
+SHADOWS
+========================================================================== */
+
+@mixin shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+@mixin shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+@mixin shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================================================
+CARD
+========================================================================== */
+
+@mixin card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+BUTTON
+========================================================================== */
+
+@mixin button-reset {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+SCROLLBAR
+========================================================================== */
+
+@mixin scrollbar($size: 6px) {
+
+    &::-webkit-scrollbar {
+        width: $size;
+        height: $size;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+}
+
+/* ==========================================================================
+RESPONSIVE
+========================================================================== */
+
+@mixin mobile {
+    @media (max-width: 767px) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: 768px) and (max-width: 1023px) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: 1024px) {
+        @content;
+    }
+}
+
+/* ==========================================================================
+SAFE AREA (IONIC)
+========================================================================== */
+
+@mixin safe-top {
+    padding-top: env(safe-area-inset-top);
+}
+
+@mixin safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+@mixin safe-left {
+    padding-left: env(safe-area-inset-left);
+}
+
+@mixin safe-right {
+    padding-right: env(safe-area-inset-right);
+}
+
+/* ==========================================================================
+IONIC UTILITIES
+========================================================================== */
+
+@mixin ion-page {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100%;
+}
+
+@mixin ion-card-theme {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+@mixin ion-input-theme {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    color: var(--text-primary);
+}

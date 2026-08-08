@@ -1,0 +1,120 @@
+<div class="dashboard">
+
+    <header class="dashboard__header">
+
+        <div class="dashboard__title">
+            Warehouse Inventory
+        </div>
+
+        <div
+            class="dashboard__user"
+            *ngIf="signService.user$ | async as user">
+
+            <div class="dashboard__avatar">
+                {{ user.fullName.charAt(0) }}
+            </div>
+
+            <div>
+                <h3>{{ user.fullName }}</h3>
+                <small>{{ user.role }}</small>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="dashboard__content">
+
+        <ng-container *ngIf="!(qrScanData$ | async); else product">
+
+            <app-qr-scan [size]="130"></app-qr-scan>
+
+            <h2>Scan Code</h2>
+
+            <p>
+                Quét mã để tìm sản phẩm
+            </p>
+
+        </ng-container>
+
+        <ng-template #product>
+
+            <div class="dashboard__card"  *ngIf="this.signService.user$ | async as user">
+
+                <h2>Product Information</h2>
+
+                <ion-input
+                    label="ID"
+                    [class.dashboard__card--disabled]="user.role !== 'ADMIN' && user.role !== 'ADMIN'"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    [(ngModel)]="editableProduct.id">
+                </ion-input>
+
+                <ion-input
+                    label="Name"
+                    [class.dashboard__card--disabled]="user.role !== 'ADMIN' && user.role !== 'ADMIN'"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    [(ngModel)]="editableProduct.name">
+                </ion-input>
+
+                <ion-input
+                    label="Sku"
+                    [class.dashboard__card--disabled]="user.role !== 'ADMIN' && user.role !== 'ADMIN'"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    [(ngModel)]="editableProduct.sku">
+                </ion-input>
+
+                <ion-input
+                    label="Position"
+                    [class.dashboard__card--disabled]="user.role !== 'ADMIN' && user.role !== 'ADMIN'"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    [(ngModel)]="editableProduct.position">
+                </ion-input>
+
+                <ion-input
+                    type="number"
+                    [class.dashboard__card--disabled]="user.role !== 'ADMIN' && user.role !== 'ADMIN'"
+                    label="Quantity"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    [(ngModel)]="editableProduct.qty">
+                </ion-input>
+
+                <div
+                    class="dashboard__actions"
+                    *ngIf="signService.user$ | async as user">
+
+                    <ion-button
+                        expand="block"
+                        color="primary"
+                        *ngIf="user.role === 'ADMIN' || user.role === 'MANAGER'"
+                        (click)="onUpdate()">
+                        Update
+
+                    </ion-button>
+
+                    <ion-button
+                        expand="block"
+                        fill="outline"
+                        color="medium"
+                        (click)="onBack()">
+
+                        Back
+
+                    </ion-button>
+
+                </div>
+
+            </div>
+
+            <p (click)="onLogout()">Đăng xuẩt</p>
+
+        </ng-template>
+
+    </main>
+
+</div>

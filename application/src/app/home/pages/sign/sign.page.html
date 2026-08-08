@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true" [scrollY]="false">
+
+  <div class="auth-container">
+    <div class="auth-card">
+
+      <!-- Logo -->
+      <div class="logo">
+        <h2>{{ isLogin ? 'Chào mừng' : 'Tạo tài khoản' }}</h2>
+        <p>
+          {{ isLogin ? 'Đăng nhập để tiếp tục' : 'Tạo tài khoản mới' }}
+        </p>
+      </div>
+
+      <!-- Tab -->
+      <div class="auth-tabs">
+        <button [class.active]="isLogin" (click)="switchForm(true)">
+          Đăng nhập
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      @if (isLogin) {
+      <div class="form-container">
+
+        <div class="input-group">
+          <label>Tên đăng nhập</label>
+          <input type="email" placeholder="Nhập Tên đăng nhập của bạn" [(ngModel)]="email">
+        </div>
+
+        <div class="input-group">
+          <label>Mật khẩu</label>
+          <input type="password" placeholder="Nhập mật khẩu" [(ngModel)]="password">
+        </div>
+
+        <button class="primary-btn" (click)="login()">
+          Đăng nhập
+        </button>
+
+      </div>
+      }
+      @else {
+      <!-- Register -->
+      <div class="form-container">
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" placeholder="Nhập email của bạn" [(ngModel)]="email">
+        </div>
+
+        <div class="input-group">
+          <label>Mật khẩu</label>
+          <input type="password" placeholder="Nhập mật khẩu" [(ngModel)]="password">
+        </div>
+
+        <div class="input-group">
+          <label>Xác nhận mật khẩu</label>
+          <input type="password" placeholder="Nhập lại mật khẩu" [(ngModel)]="confirmPassword">
+        </div>
+
+        <button class="primary-btn" (click)="register()">
+          Đăng ký
+        </button>
+
+      </div>
+      }
+
+    </div>
+  </div>
+
+
+</ion-content>

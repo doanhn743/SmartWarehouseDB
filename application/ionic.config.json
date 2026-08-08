@@ -1,0 +1,7 @@
+{
+  "name": "zenQRstore",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

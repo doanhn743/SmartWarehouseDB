@@ -1,0 +1,88 @@
+.dashboard {
+    min-height: 100vh;
+    background: #f4f6fb;
+    display: flex;
+    flex-direction: column;
+
+    &__header {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: white;
+        padding: 20px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .15);
+    }
+
+    &__title {
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    &__user {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    &__avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: white;
+        color: #4f46e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    &__content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 24px;
+        text-align: center;
+    }
+
+    &__card {
+        width: 100%;
+        max-width: 500px;
+
+        background: white;
+
+        border-radius: 20px;
+
+        padding: 24px;
+
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+
+        display: grid;
+
+        gap: 16px;
+
+        &--disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+    }
+
+    &__actions {
+        margin-top: 8px;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+    }
+
+    h2 {
+        margin: 0;
+    }
+
+    p {
+        color: #777;
+    }
+}

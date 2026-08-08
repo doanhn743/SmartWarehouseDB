@@ -1,0 +1,175 @@
+/* APPLICATION THEME VARIABLES ------------------------------------------------------------------ */
+.theme--light {
+
+   /*  BRAND COLORS ----------------------------------------------------------------------------- */
+   
+   --color-primary: #2563eb;
+   --color-primary-contrast: #ffffff;
+   --color-primary-hover: #1d4ed8;
+
+   --color-secondary: #0f766e;
+   --color-tertiary: #7c3aed;
+
+   /* STATUS COLORS ----------------------------------------------------------------------------- */
+   --color-success: #22c55e;
+   --color-warning: #f59e0b;
+   --color-danger: #ef4444;
+   --color-info: #0ea5e9;
+
+   /* BACKGROUND COLORS ------------------------------------------------------------------------- */
+   --bg-primary: #f8fafc;
+   --bg-secondary: #ffffff;
+   --bg-tertiary: #f1f5f9;
+
+   /* TEXT COLORS ------------------------------------------------------------------------------- */
+   --text-primary: #0f172a;
+   --text-secondary: #475569;
+   --text-muted: #94a3b8;
+
+   /* BORDER COLORS ----------------------------------------------------------------------------- */
+   --border-color: #e2e8f0;
+
+   /* CARD COLORS ------------------------------------------------------------------------------- */
+   --card-bg: #ffffff;
+
+   /* INPUT COLORS ------------------------------------------------------------------------------ */
+   --input-bg: #ffffff;
+   --input-border: #cbd5e1;
+
+   /* BUTTONS COLORS ---------------------------------------------------------------------------- */
+   --btn-bg-color: var(--color-primary);
+   --btn-text-color: var(--color-primary-contrast);
+
+   /* SHADOWS ----------------------------------------------------------------------------------- */
+   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+   --shadow-md:
+      0 4px 6px rgba(0, 0, 0, 0.07),
+      0 2px 4px rgba(0, 0, 0, 0.06);
+
+   --shadow-lg:
+      0 10px 15px rgba(0, 0, 0, 0.1),
+      0 4px 6px rgba(0, 0, 0, 0.05);
+
+   /* Image filter */
+   --img-filter: brightness(0) invert(0);
+
+   /* IONIC MAPPING ----------------------------------------------------------------------------- */
+   --ion-bg-primary: var(--bg-primary);
+   --ion-bg-secondary: var(--bg-secondary);
+   --ion-bg-tertiary: var(--bg-tertiary);
+
+   --ion-text-primary: var(--text-primary);
+   --ion-text-secondary: var(--text-secondary);
+   --ion-text-muted: var(--text-muted);
+
+   --ion-color-primary: var(--color-primary);
+   --ion-color-secondary: var(--color-secondary);
+   --ion-color-tertiary: var(--color-tertiary);
+
+   --ion-color-success: var(--color-success);
+   --ion-color-warning: var(--color-warning);
+   --ion-color-danger: var(--color-danger);
+
+   --ion-item-background: var(--bg-secondary);
+   --ion-card-background: var(--card-bg);
+
+   --ion-border-color: var(--border-color);
+
+   --ion-input-background: var(--input-bg);
+   --ion-input-border: var(--input-border);
+
+   --ion-shadow-sm: var(--shadow-sm);
+   --ion-shadow-md: var(--shadow-md);
+   --ion-shadow-lg: var(--shadow-lg);
+
+   --ion-img-filter: var(--img-filter);
+}
+
+/* DARK THEME ----------------------------------------------------------------------------------- */
+.theme--dark {
+
+   /* BRAND COLORS ------------------------------------------------------------------------------ */
+   --color-primary: #3b82f6;
+   --color-primary-hover: #60a5fa;
+
+   --color-secondary: #14b8a6;
+   --color-tertiary: #8b5cf6;
+
+   /* STATUS COLORS ----------------------------------------------------------------------------- */
+   --color-success: #22c55e;
+   --color-warning: #fbbf24;
+   --color-danger: #ef4444;
+   --color-info: #38bdf8;
+
+   /* BACKGROUND COLORS ------------------------------------------------------------------------- */
+   --bg-primary: #0f172a;
+   --bg-secondary: #1e293b;
+   --bg-tertiary: #334155;
+
+   /* TEXT COLORS ------------------------------------------------------------------------------- */
+   --text-primary: #f8fafc;
+   --text-secondary: #cbd5e1;
+   --text-muted: #94a3b8;
+
+   /* BORDER COLORS ----------------------------------------------------------------------------- */
+   --border-color: #475569;
+
+   /* CARD COLORS ------------------------------------------------------------------------------- */
+   --card-bg: #1e293b;
+
+   /* INPUT COLORS ------------------------------------------------------------------------------ */
+   --input-bg: #334155;
+   --input-border: #475569;
+
+   /* BUTTONS COLORS ---------------------------------------------------------------------------- */
+   --btn-bg-color: var(--color-primary);
+   --btn-text-color: var(--color-primary-contrast);
+   
+   /* SHADOWS ----------------------------------------------------------------------------------- */
+   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+   --shadow-md:
+      0 4px 6px rgba(0, 0, 0, 0.3),
+      0 2px 4px rgba(0, 0, 0, 0.2);
+
+   --shadow-lg:
+      0 10px 15px rgba(0, 0, 0, 0.4),
+      0 4px 6px rgba(0, 0, 0, 0.3);
+
+   /* Image filter */
+   --img-filter: brightness(0) invert(1);
+
+   /* IONIC MAPPING ----------------------------------------------------------------------------- */
+   --ion-bg-primary: var(--bg-primary);
+   --ion-bg-secondary: var(--bg-secondary);
+   --ion-bg-tertiary: var(--bg-tertiary);
+
+   --ion-text-primary: var(--text-primary);
+   --ion-text-secondary: var(--text-secondary);
+   --ion-text-muted: var(--text-muted);
+
+   --ion-color-primary: var(--color-primary);
+   --ion-color-secondary: var(--color-secondary);
+   --ion-color-tertiary: var(--color-tertiary);
+
+   --ion-color-success: var(--color-success);
+   --ion-color-warning: var(--color-warning);
+   --ion-color-danger: var(--color-danger);
+
+   --ion-item-background: var(--bg-secondary);
+   --ion-card-background: var(--card-bg);
+
+   --ion-border-color: var(--border-color);
+
+   --ion-input-background: var(--input-bg);
+   --ion-input-border: var(--input-border);
+
+   --ion-shadow-sm: var(--shadow-sm);
+   --ion-shadow-md: var(--shadow-md);
+   --ion-shadow-lg: var(--shadow-lg);
+
+   --ion-img-filter: var(--img-filter);
+}
+
+/* END OF FILE ************************************************************************************/
